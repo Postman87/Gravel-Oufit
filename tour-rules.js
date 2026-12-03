@@ -140,7 +140,7 @@
     return {base,mid,outer,pants,hands,head,covers};
   }
 
-  function recommend(state,G) {
+  function recommend(state,G,preferences=[]) {
     const fixedBase=state.tourRules===version;
     const useMatrix=fixedBase||state.tourRules==='tour-v2';
     const weather=phaseWeather(state), L=learning();
@@ -153,7 +153,8 @@
       const range=L.range(i,state,p);
       return Math.max(0,range.min-p.t,p.max-range.max);
     };
-    const best=(p,list)=>list.slice().sort((x,y)=>distance(p,x)-distance(p,y))[0];
+    const preferred=i=>!!i&&preferences.includes(G.selectionKey(i));
+    const best=(p,list)=>list.slice().sort((x,y)=>Number(preferred(y))-Number(preferred(x))||distance(p,x)-distance(p,y))[0];
     const byType=(p,...types)=>best(p,items.filter(i=>types.includes(i.type)));
     const group=(slot)=>items.filter(i=>G.traits(i).slot===slot);
     const bases=group('base'), mids=group('mid');
@@ -176,9 +177,11 @@
         };
         const jacket=thermalJacket(p);
         const useBase=!!target.base;
-        const useMid=!!target.mid||target.outer==='jacket'&&(!jacket||p.t<0&&distance(p,jacket)>0);
+        const preferredShell=items.find(i=>i.type==='softshell'&&preferred(i));
+        const useMid=!!preferredShell||!!target.mid||target.outer==='jacket'&&(!jacket||p.t<0&&distance(p,jacket)>0);
         const baseOptions=useBase&&bases.length?bases:[null];
-        const midOptions=useMid&&mids.length?mids:[null];
+        const midPool=[...mids,...(preferredShell?[preferredShell]:[])];
+        const midOptions=useMid&&midPool.length?midPool:[null];
         return baseOptions.flatMap(base=>midOptions.map(mid=>{
           const basePenalty=base?baseCost(base):0;
           const dedicatedWindstopper=base?.type==='winterbase'&&base.wind&&
@@ -188,7 +191,7 @@
           const midPenalty=mid&&isWarmMid(mid)!==(target.mid!=='short')?8:0;
           const adjustment=base&&mid?L.preference(state,p,[base,mid],G.traits):0;
           return {base,mid,order:basePenalty+midPenalty,learned:adjustment<0,
-            score:basePenalty+midPenalty+modelPreference+2*(base?distance(p,base):0)+2*(mid?distance(p,mid):0)+adjustment};
+            score:-100*(Number(preferred(base))+Number(preferred(mid)))+basePenalty+midPenalty+modelPreference+2*(base?distance(p,base):0)+2*(mid?distance(p,mid):0)+adjustment};
         })).sort((x,y)=>x.score-y.score);
       }
       const choices=[];
@@ -286,7 +289,7 @@
       };
       if(target){
         const arms=byType(p,'arms');
-        if(target.outer==='jacket'){
+        if(target.outer==='jacket'&&mid?.type!=='softshell'){
           if(jacket)add(jacket,'Thermo-Außenschicht für trockene Kälte');
           else {warnings.push('Thermojacke fehlt. Thermotrikot und Windschutz als Ersatz prüfen.');fullWind();}
         }
@@ -302,10 +305,10 @@
             }else warnings.push('Bestandslücke: Windschutz für Rumpf und Arme.');
           }
         }
-        if(target.outer==='vest'||target.outer==='vestArms'){
+        if((target.outer==='vest'||target.outer==='vestArms')&&mid?.type!=='softshell'){
           if(vest?.wind&&(target.outer!=='vestArms'||arms?.wind||state.optional.arms==='none'||long))add(vest,'Windschutz am Rumpf');else fullWind();
         }
-        if(['arms','vestArms'].includes(target.outer)&&state.optional.arms!=='none'&&!long&&mid?.length==='short'){
+        if(mid?.type!=='softshell'&&['arms','vestArms'].includes(target.outer)&&state.optional.arms!=='none'&&!long&&mid?.length==='short'){
           if(arms?.wind)add(arms,'Windschutz an den Armen');
           else fullWind();
         }
@@ -419,7 +422,7 @@
       {label:'Beine',value:target?({short:'Kurze Radhose',long:'Lange Radhose',either:'Kurze oder leichte lange Radhose',thermal:'Thermohose'})[target.pants]:b.t>=16?'Kurze Außenhose':b.t<=10?'Lange Hose mit zusätzlichem Windschutz oder passende Thermohose':'Lange Außenhose'},
       ...(b.rain?[{label:'Regenschutz',value:b.rain===2||b.mixed?'Regenjacke und Regenhose':'Regenjacke'}]:[]),
       ...(b.visible?[{label:'Sichtbarkeit',value:'Sichtbare Außenschicht'}]:[])];
-    return {modelVersion:useMatrix?state.tourRules:'tour-v1',phaseWeather:weather,wearable:start.wearable,endWearable:end.wearable,
+    return {phaseOutfits:[{name:'start',weather:a,items:start.items,assessment:assessment(start)},...(outbound?[{name:'outboundLater',weather:laterWeather,items:outbound.items,assessment:assessment(outbound)}]:[]),{name:'end',weather:b,items:end.items,assessment:assessment(end)}],modelVersion:useMatrix?state.tourRules:'tour-v1',phaseWeather:weather,wearable:start.wearable,endWearable:end.wearable,
       rows,endItems:end.items,variantChanges,packComponents,remove:start.items.filter(i=>!endIds.has(i.id)).map(i=>row(i,'start')),
       baselayerPlan:{minimum:Math.min(a.t,b.t),personal:true},assessment:assessment(start),endAssessment:assessment(end),
       sourceStatus:{start:[],end:[]},targets:[],endTargets,replacements:{start:substitute(start),end:substitute(end)},continuous,felt:a.t,endFelt:b.t,
