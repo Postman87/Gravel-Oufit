@@ -1,0 +1,366 @@
+{
+  "version": "wardrobe-2026-12",
+  "items": [
+    {
+      "key": "wardrobe-2026-12-0",
+      "manufacturer": "Gorewear",
+      "model": "Ärmelloser Baselayer",
+      "type": "base",
+      "length": "sleeveless",
+      "size": "XL",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Dünne Funktionsbasis mit hohem Stretchanteil und raschem Feuchtigkeitstransport. Passend zur Bezeichnung ist das Modell 100019 ohne WINDSTOPPER. Wind- und Regenschutz sind dafür nicht zugesichert.\nWahrscheinlich M Base Layer Shirt ärmellos 100019. Modellnummer am Etikett prüfen, da auch eine WINDSTOPPER-Version existiert.\nQuelle: https://www.intersport.de/p/gore-wear-herren-sportwaesche-gorewear-m-base-layer-shirt-aermellos-p1101511?articleId=a101471433",
+      "aliases": [
+        "baselayer shirt ärmellos",
+        "base layer shirt ärmellos"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-1",
+      "manufacturer": "Pro-Function",
+      "model": "Air Seamless Baselayer",
+      "type": "base",
+      "length": "short",
+      "size": "XL",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Nahtarme Funktionswäsche mit Belüftungszonen und körpernahem Schnitt. Hohe Atmungsaktivität und schnelle Trocknung werden angegeben. Material aus Polyamid und Polypropylen. Zusätzlicher Wind- oder Regenschutz wird nicht beschrieben.\nAir Seamless Kurzarm. Persönlichen Temperaturbereich selbst festlegen.\nQuelle: https://www.bestprotection.de/einsatzbekleidung/waesche/shirts/pro-function-air-seamless-shirt-kurzarm.html",
+      "aliases": [
+        "pro function baselayer",
+        "pro-function baselayer"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-2",
+      "manufacturer": "Gorewear",
+      "model": "Thermo-Baselayer",
+      "type": "winterbase",
+      "length": "long",
+      "size": "XL",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Zuordnung zum Modell 100318. Wärmende, elastische Funktionswäsche für kaltes Wetter. Händler führt ausdrücklich keine Winddichtigkeit an. Material auf Polypropylenbasis, für körpernahen Feuchtigkeitstransport vorgesehen.\nM Base Layer Thermo Shirt Langarm 100318 angenommen. Etikett zur Bestätigung erforderlich.\nQuelle: https://www.biker-boarder.de/gorewear/2756910s.html",
+      "aliases": [
+        "thermo baselayer"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-3",
+      "manufacturer": "Gorewear",
+      "model": "WINDSTOPPER Thermo Baselayer",
+      "type": "winterbase",
+      "length": "long",
+      "size": "XL",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Thermo-Stretchbasis mit WINDSTOPPER-Einsätzen vorne, an Schultern, Ärmeln und im Nierenbereich. Windschutz gilt für diese Einsätze. Die übrigen Stoffflächen unterstützen Dehnbarkeit und Feuchtigkeitstransport. WINDSTOPPER-Material ist wasserabweisend.\nLangarmshirt 100324 angenommen. Bei Stehkragen mit Reißverschluss kann es sich um Modell 100325 handeln. Etikett prüfen.\nQuelle: https://www.bike-components.de/de/GORE-Wear/M-GORE-WINDSTOPPER-Base-Layer-Thermo-Shirt-Langarm-p66049/\nhttps://www.stylight.de/Artikel/Gore/Herren-Windstopper-Baselayer-Thermo-Shirt-Langarm-Schwarz-Xxl-Eu--53ae6a1a-3db4-5f50-b4ac-045a3733a9cf/",
+      "aliases": [
+        "windstopper baselayer thermo",
+        "windstopper thermo baselayer"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-4",
+      "manufacturer": "Kalas",
+      "model": "Wera Tool Rebel Trikot",
+      "type": "jersey",
+      "length": "short",
+      "size": "",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Wera beschreibt ein luftdurchlässiges Funktions-Trikot in enger Passform mit drei Rückentaschen. Weitere Angaben zu Wind- oder Regenschutz fehlen. Das dortige Angebot bestätigt Kalas als Fertiger nicht.\nWera Tool Rebel Shop als Produktreferenz. Kalas-Ausführung bzw. Modelljahr anhand Etikett prüfen.\nQuelle: https://tool-rebels.pro/products/wera-tool-rebel-fahrradtrikot",
+      "aliases": [
+        "tool rebel fahrradtrikot",
+        "tool rebel trikot"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-5",
+      "manufacturer": "Cube",
+      "model": "ROAD/XC TRIKOT X FACTORY RACING",
+      "type": "jersey",
+      "length": "short",
+      "size": "XL",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Enges Sporttrikot aus schnell trocknendem Gewebe. Reflektoren vorhanden. Nur die zusätzliche Reißverschlusstasche am Rücken ist wasserabweisend beschrieben. Daraus folgt kein Nässeschutz für Rumpf oder Arme.\nCUBE Modell 12184 kurzarm. Farbe und Produktionsjahr fehlen. Wasserabweisung ausschließlich an der Tasche belegt.\nQuelle: https://www.cube.eu/de-de/cube-road-xc-trikot-x-factory-racing-kurzarm/12184",
+      "aliases": []
+    },
+    {
+      "key": "wardrobe-2026-12-6",
+      "manufacturer": "Gorewear",
+      "model": "SPINSHIFT Thermo Trikot",
+      "type": "longjersey",
+      "length": "long",
+      "size": "XL",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Dichtes Thermogewebe am Rumpf bremst den Wind. Elastischer, atmungsaktiver Stoff mit weicher Fleece-Innenseite. Reflektoren und Rückentaschen vorhanden. Keine vollständige Winddichtigkeit zugesichert.\nSPINSHIFT Thermo Langarmtrikot. Die Wasserabweisung der Thermojacke darf nicht auf das Trikot übertragen werden.\nQuelle: https://www.bike-discount.de/de/gorewear-spinshift-thermo-langarmtrikot-1\nhttps://www.sportscheck.com/gorewear/gorewear-spinshift-trikot-herren-in-tech-beige-lab-graphite/639566111385bc.html",
+      "aliases": [
+        "spinshift thermo-trikot"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-7",
+      "manufacturer": "Gorewear",
+      "model": "Everyday-Weste",
+      "type": "vest",
+      "length": "sleeveless",
+      "size": "XL",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": true,
+      "visibilityPriority": true,
+      "notes": "Weste mit winddichten WINDSTOPPER-Bereichen und luftdurchlässigen Ergänzungsstoffen. Schutz am Rumpf, Arme bleiben frei. Wasserresistente Ausführung, schnelles Trocknen und Reflektoren sind beschrieben.\nEveryday WINDSTOPPER 100997. Persönliche Sichtbarkeitskennzeichnung übernommen, konkrete Farbe nicht genannt.\nQuelle: https://www.bike-discount.de/de/gorewear-everyday-windstopper-windweste",
+      "aliases": [
+        "everyday weste"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-8",
+      "manufacturer": "Gorewear",
+      "model": "Phantom Jacke",
+      "type": "softshell",
+      "length": "long",
+      "variants": [
+        "long",
+        "short"
+      ],
+      "size": "XL",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": true,
+      "visibilityPriority": true,
+      "notes": "WINDSTOPPER-Softshell mit elastischem Rückeneinsatz und abnehmbaren Raglanärmeln. Nach dem Abzippen bleibt ein Kurzarmoberteil. Atmungsaktive, wasserabweisende Konstruktion mit reflektierenden Elementen. Keine zusätzliche Regenisolierung angegeben.\nPhantom 100645. Abzippbare Ärmel ergeben Kurzarm, keine ärmellose Weste. Produktionsvariante am Etikett prüfen.\nQuelle: https://www.intersport.de/p/gore-wear-gore-wear-phantom-jacke-herren-p1101612?articleId=a101472893",
+      "aliases": [
+        "phantom"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-9",
+      "manufacturer": "Gorewear",
+      "model": "SPINSHIFT Thermo Jacke",
+      "type": "winterjacket",
+      "length": "long",
+      "size": "XL",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": true,
+      "visibilityPriority": true,
+      "notes": "Thermo-Stretchgewebe mit Fleeceinnenseite. Das dichte Außenmaterial vermindert Winddurchgang. Eine DWR-Ausrüstung reduziert Benetzung durch leichte Feuchte. Atmungsaktiv mit reflektierenden Details. Eine winddichte Membran wird nicht zugesichert.\nSPINSHIFT Thermojacke. Windabweisend gemäß Produktbeschreibung, nicht als vollständig winddicht einstufen.\nQuelle: https://www.bike-discount.de/de/gorewear-spinshift-thermo-thermojacke",
+      "aliases": [
+        "spinshift thermo-jacke"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-10",
+      "manufacturer": "Gorewear",
+      "model": "Lupra 2.0 Jacke",
+      "type": "lupra",
+      "length": "long",
+      "size": "XL",
+      "wind": true,
+      "rain": true,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "GORE-TEX-ePE-Schutzjacke mit Kapuze für den Helm. Die Membrankonstruktion schützt vor Wind und Regen und lässt Wasserdampf entweichen. Wärme muss über passende Unterbekleidung entstehen. Wasserabweisung als eigener Oberflächenwert hier nicht separat belegt.\nLupra 2.0 GORE-TEX zugeordnet. Die frühere Lupra WINDSTOPPER/INFINIUM ist eine andere Ausführung, Etikett auf GORE-TEX prüfen.\nQuelle: https://www.bike24.de/p1999427.html?origin=BP",
+      "aliases": [
+        "lupra 2.0 gore-tex jacke"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-11",
+      "manufacturer": "Gorewear",
+      "model": "SPINSHIFT Bib Short",
+      "type": "cyclingpants",
+      "length": "short",
+      "size": "XL",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Sitzpolster mit unterschiedlich dichten Schaumlagen, kompaktes Stretchgewebe und luftdurchlässige Meshpartien. Der Cup schützt den vorderen Schrittbereich vor Fahrtwind. Dadurch ist kein flächiger Windschutz an den Oberschenkeln belegt. Reflektoren vorhanden.\nSPINSHIFT Bib Short 101029 angenommen. Keine Cargo- oder Thermovariante. Windschutz nur am Cup.\nQuelle: https://www.bike-discount.de/de/gorewear-spinshift-traegerhose-mit-polster\nhttps://www.deporvillage.de/gorewear-spinshift-tragerhose-schwarzweiss",
+      "aliases": [
+        "spinshift bib short"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-12",
+      "manufacturer": "Gorewear",
+      "model": "SPINSHIFT Thermo Bib Tight",
+      "type": "thermolegs",
+      "length": "long",
+      "size": "XL",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": true,
+      "visibilityPriority": false,
+      "notes": "Gebürstetes Thermofleece, DWR-Behandlung und Sitzpolster. Händler nennt windabweisendes Material und lokalen Windschutz am Cup. Vollständige Winddichtigkeit der Beinflächen ist ausdrücklich nicht gegeben. Reflektierende Elemente vorhanden.\nSPINSHIFT Thermo Bib Tights 101085. Lokaler Cup-Schutz ersetzt keine winddichte Beinlage.\nQuelle: https://www.gigasport.de/gorewear-herren-rad-traegerhose-spinshift-thermo-schwarz-7662681.html\nhttps://www.biker-boarder.de/gorewear/3125716.html",
+      "aliases": [
+        "spinshift thermo bib tight"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-13",
+      "manufacturer": "Gorewear",
+      "model": "Lupra Hose",
+      "type": "luprapants",
+      "length": "long",
+      "size": "XL",
+      "wind": true,
+      "rain": true,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "GORE-TEX-ePE-Regenhose mit atmungsaktiver Membran. Verstellbare Unterschenkelweite und vorgeformte Knie. Reflektoren an Ober- und Unterschenkeln. Die Hose kann in der Seitentasche verstaut werden. Eigenständige Thermopolsterung wird nicht genannt.\nLupra GORE-TEX 101106 angenommen. Modell auf Etikett abgleichen. Wasserabweisung als Oberflächenwert nicht separat belegt.\nQuelle: https://www.bike-discount.de/de/gorewear-lupra-gore-tex-mtb-regenhose-20154278?c=30602&number=20154278-40411904",
+      "aliases": [
+        "lupra gore-tex hose"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-14",
+      "manufacturer": "Gorewear",
+      "model": "C5 Kurzfingerhandschuhe",
+      "type": "gloves",
+      "length": "unspecified",
+      "size": "10",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Luftdurchlässiger Kurzfingerhandschuh mit Gel- und Schaumdämpfung an der Handfläche, Klettverschluss und Reflektoren. Das Polster dient der Handdämpfung. Die Spalte „Integriertes Polster“ bezieht sich hier auf ein Radhosen-Sitzpolster.\nC5 Kurzfinger Standardmodell angenommen. C5 Vent und C5 Pro sind eigene Ausführungen, Etikett prüfen.\nQuelle: https://www.bike24.de/p1360694.html",
+      "aliases": [
+        "c5 kurzfinger"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-15",
+      "manufacturer": "Ziener",
+      "model": "Dabbs WS Touch",
+      "type": "gloves",
+      "length": "unspecified",
+      "size": "10",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": true,
+      "visibilityPriority": false,
+      "notes": "WINDSTOPPER-Handschuh aus elastischem Softshell. Atmungsaktiv und wasserabweisend, mit rutschfester Handfläche, Neoprenabschluss und Touchscreen-Funktion. Die Quelle beschreibt einen Winter-Radhandschuh, ohne verbindliche Celsiusgrenzen.\nDABBS WS TOUCH gemäß Tabellenname. DABBS-Z ist eine neuere Benennung, Generation am Etikett prüfen.\nQuelle: https://www.galeria.de/produkt/ziener-fingerhandschuhe-dabbs-ws-touch-wasserabweisend-4067988058283",
+      "aliases": [
+        "dabbs ws touch",
+        "dabbs ws touch"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-16",
+      "manufacturer": "Gorewear",
+      "model": "WINDSTOPPER Thermo Thermo Handschuhe",
+      "type": "wintergloves",
+      "length": "long",
+      "size": "10",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": true,
+      "visibilityPriority": true,
+      "notes": "WINDSTOPPER-Außenmaterial mit zusätzlicher Isolation. Feuchtigkeit kann durch die atmungsaktive Membran entweichen. DWR-Beschichtung und Reflexelemente sind angegeben. Die Produktbeschreibung nennt keinen zugesicherten Schutz bei anhaltendem Regen.\nWINDSTOPPER Thermo Vollfinger 100491 angenommen. Kein Thermo Split und kein GORE-TEX-Regenhandschuh.\nQuelle: https://www.bike24.de/p1336414.html?origin=TP",
+      "aliases": [
+        "windstopper thermo handschuhe"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-17",
+      "manufacturer": "Gorewear",
+      "model": "WINDSTOPPER Stirnband",
+      "type": "headband",
+      "length": "unspecified",
+      "size": "",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "WINDSTOPPER-Schutz über der Stirn, mit mittlerer Wärmeleistung und feuchtigkeitsleitender Innenseite. Reflexlogo vorhanden. Windschutz und Wasserabweisung beziehen sich auf die Membranbereiche.\nM WINDSTOPPER Stirnband 100062. Händler-Merkmalliste nennt teils wasserdicht, Beschreibung jedoch nur wasserabweisend. Daher nicht als wasserdicht übernommen.\nQuelle: https://www.intersport.de/p/gore-wear-lauf-accessoires-gorewear-m-windstopper-stirnband-p1101522?articleId=a101471539\nhttps://www.sport-schuster.de/gorewear-m-gore-windstopper-headband-herren-stirnband.html?listtype=search&searchparam=Stirnband&varID=267c5898fa12e811a3cb001b21bc4569",
+      "aliases": [
+        "windstopper stirnband"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-18",
+      "manufacturer": "Gorewear",
+      "model": "WIINDSTOPPER Thermomütze",
+      "type": "cap",
+      "length": "unspecified",
+      "size": "",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "Wärmende WINDSTOPPER-Thermomütze mit gezielter Membran im Stirnbereich. Atmungsaktives Gewebe und wasserabweisender Schutz in den entsprechend ausgerüsteten Bereichen. Aus dem Stirn-Windschutz folgt keine vollständige Windabdichtung des ganzen Kopfes.\nM WINDSTOPPER Thermo Mütze angenommen. Abgrenzung zur C3-Unterhelmmütze am Etikett prüfen.\nQuelle: https://www.bike-components.de/de/GORE-Wear/M-GORE-WINDSTOPPER-Thermo-Muetze-p66053/?v=9140-black\nhttps://www.biker-boarder.de/gorewear/2178573s.html",
+      "aliases": [
+        "windstopper thermo-mütze",
+        "windstopper thermomütze"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-19",
+      "manufacturer": "Gorewear",
+      "model": "Shield Thermo Überschuhe",
+      "type": "covers",
+      "length": "unspecified",
+      "size": "",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": true,
+      "visibilityPriority": true,
+      "notes": "WINDSTOPPER/INFINIUM-Material mit Thermoschutz und DWR-Ausrüstung. Dehnbarer Schaft, abriebfester Sohlenbereich, Reißverschluss und Reflexdetails. Die Quelle weist wasserabweisenden Schutz aus. Eine Regenabdichtung des gesamten Schuhsystems ist nicht zugesichert.\nShield Thermo 100827. Eigenschaften beziehen sich auf Überschuhmaterial und Konstruktion, nicht auf den darunterliegenden Schuh.\nQuelle: https://www.bike-components.de/de/GORE-Wear/Shield-Thermo-Ueberschuhe-p84439/",
+      "aliases": [
+        "shield thermo-überschuhe"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-20",
+      "manufacturer": "Haix",
+      "model": "Halstuch",
+      "type": "buff",
+      "length": "unspecified",
+      "size": "",
+      "wind": false,
+      "rain": false,
+      "waterRepellent": false,
+      "visibilityPriority": false,
+      "notes": "HAIX beschreibt das Multifunktionstuch als dünnes und luftdurchlässiges Mikrofasertuch aus Polyester. Als Schal, Kopftuch oder Stirnband tragbar. Membran-Winddichtigkeit und Regenabdichtung werden nicht zugesichert.\nHAIX Multifunctional-Loop als Referenz. Genaues Modell und Farbe fehlen in der Eingabe, Material am Etikett abgleichen.\nQuelle: https://www.haix.de/haix-multifunctional-loop-blue",
+      "aliases": [
+        "halstuch dünn",
+        "halstuch"
+      ]
+    },
+    {
+      "key": "wardrobe-2026-12-21",
+      "manufacturer": "Gorewear",
+      "model": "Shield Armlinge",
+      "type": "arms",
+      "length": "unspecified",
+      "size": "XL/XXL",
+      "wind": true,
+      "rain": false,
+      "waterRepellent": true,
+      "visibilityPriority": false,
+      "notes": "Dehnbare WINDSTOPPER-Armlinge mit wasserabweisender Oberfläche. Atmungsaktiv, zügig trocknend und mit Reflexlogo. Schutz an den Armen, nicht am Rumpf. Die Beschreibung belegt keine mit Thermofleece vergleichbare Wärmeisolierung.\nShield Armlinge 100742. Paarweise benutzen und Packvolumen als Paar messen.\nQuelle: https://www.biker-boarder.de/gorewear/2953805s.html",
+      "aliases": [
+        "shield armlinge"
+      ]
+    }
+  ]
+}
