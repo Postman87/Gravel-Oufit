@@ -56,3 +56,5 @@ header{background:#111719;color:#edf4f7}header h1 span{color:#82adbb}input[type=
 .outfit-option p{font-size:14px;margin:8px 0}
 .outfit-option button{width:100%;min-height:44px}
 .outfit-option button[aria-pressed="true"]{background:#82adbb;color:#111719}
+
+.outfit-common{padding:12px;border-radius:12px;background:#82adbb18}.outfit-common h4{margin:0 0 8px}.outfit-common p,.outfit-swap{overflow-wrap:anywhere;line-height:1.55}.outfit-changes{margin:12px 0}.outfit-swap{margin:6px 0}

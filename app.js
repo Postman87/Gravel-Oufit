@@ -1,6 +1,6 @@
 'use strict';
 const W=GravelWeather,R=GravelRoute,P=GravelPlanning,G=Gravel,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APP_VERSION='0.24.4';if(G.version!==APP_VERSION){const message=$('#message');message.textContent='Die Programmdateien stammen aus unterschiedlichen Versionen. Bitte alle Gravel-Outfit-Fenster schließen und die App bei bestehender Internetverbindung erneut öffnen. Deine gespeicherten Daten bleiben erhalten.';throw Error('Versionskonflikt: App '+APP_VERSION+', Bekleidungslogik '+(G.version||'älter'));}
+const APP_VERSION='0.24.5';if(G.version!==APP_VERSION){const message=$('#message');message.textContent='Die Programmdateien stammen aus unterschiedlichen Versionen. Bitte alle Gravel-Outfit-Fenster schließen und die App bei bestehender Internetverbindung erneut öffnen. Deine gespeicherten Daten bleiben erhalten.';throw Error('Versionskonflikt: App '+APP_VERSION+', Bekleidungslogik '+(G.version||'älter'));}
 let forecastLoading=false,forecastSequence=0,forecastController=null,routeImportSequence=0;
 let outboundReviewMode=false;let historyUI;let db,state,busy=false,queue=Promise.resolve(),editSession=0,laundryTimer;
 const statusNames={available:'Verfügbar',laundry:'In Wäsche',unavailable:'Nicht verfügbar'};
@@ -124,21 +124,16 @@ $('#properties-close').onclick=()=>$('#properties').close();$('#properties-edit'
 document.addEventListener('click',e=>{const b=e.target.closest('[data-properties-id]');if(b)openProperties(b.dataset.propertiesId,b.dataset.variant);});
 function baselayerDiagnostic(r){const selected=r.rows.find(x=>x.group==='start'&&['base','winterbase'].includes(x.item.type))?.item;return `<details><summary>Baselayer-Auswahl prüfen</summary><p>Berechnungsstand ${esc(G.version)} · niedrigste Tourtemperatur ${temp(r.baselayerPlan.minimum)} °C · Anforderung ${r.baselayerPlan.personal?'dein persönlicher Temperaturbereich':esc({short:'mindestens Kurzarm',thermalLong:'Thermo-Langarm',light:'leichte Basis',sleeveless:'ärmellose Basis'}[r.baselayerPlan.target])}.</p><p>Automatisch gewählt: <strong>${selected?esc(selected.name)+' · '+esc(G.lengthLabel(selected.type,selected.length)):'Keine verfügbare Basis'}</strong>${r.baselayerPlan.fallback?' · eingeschränkter Ersatz':''}.</p><ul>${state.items.filter(i=>['base','winterbase'].includes(i.type)).map(i=>`<li>${esc(i.name)} · ${esc(G.lengthLabel(i.type,i.length))} · ${i.archived?'Archiviert':esc(statusNames[i.status])}${i.lengthReviewRequired?' · Längenangabe prüfen':''}${i.id===selected?.id?' · gewählt':''}</li>`).join('')}</ul><p>Die gespeicherte Ärmellänge zählt; der Name allein ersetzt sie nicht. Bei Eigene Auswahl bleibt deine manuelle Auswahl unverändert.</p></details>`;}
 function outfitOptionsHTML(result){
-  const options=G.outfitOptions(state);
-  if(options.length<2)return '';
+  const options=G.outfitOptions(state);if(options.length<2)return '';
+  const comparison=G.compareOutfitOptions(options),labels={start:'Anziehen',pack:'Mitnehmen',end:'Rückfahrt / Tourende'};
   const current=result.outfitOption?.key||options[0].key;
-  return '<details class="outfit-options"><summary>Outfit-Optionen ('+options.length+')</summary>'+
-    options.map(option=>{
-      const active=state.plan.mode==='recommended'&&option.key===current;
-      const start=option.result.rows.filter(row=>row.group==='start').map(row=>row.item.name+(row.item.selectedVariant?' · '+G.lengthLabel(row.item.type,row.item.selectedVariant):'')).join(', ');
-      const packed=[...option.result.rows.filter(row=>row.group==='pack').map(row=>row.item.name),...(option.result.packComponents||[]).map(part=>part.name)].join(', ');
-      const warmth=option.result.assessment.torso.warmth-options[0].result.assessment.torso.warmth;
-      return '<div class="outfit-option"><h4>'+esc(option.label)+'</h4>'+
-        (option.learningTrial?'<p class="muted">Lernversuch · bisher wenig erprobt. Wärme und Feuchte nach der Fahrt bewerten.</p>':'')+
-        (warmth>0.3?'<p class="muted">Nach aktuellem Modell wärmer am Oberkörper.</p>':'')+
-        '<p><strong>Anziehen</strong><br>'+esc(start)+'</p><p><strong>Mitnehmen</strong><br>'+esc(packed||'Keine zusätzlichen Teile')+'</p>'+
-        '<button type="button" data-outfit-option="'+esc(option.key)+'" aria-pressed="'+active+'">'+(active?'Ausgewählt':'Diese Kombination wählen')+'</button></div>';
-    }).join('')+'</details>';
+  const names=items=>items.map(i=>esc(i.name)).join(', ');
+  const common=['start','pack','end'].filter(stage=>comparison.common[stage].length&&(stage!=='end'||JSON.stringify(comparison.common.end)!==JSON.stringify(comparison.common.start))).map(stage=>'<p><strong>'+labels[stage]+':</strong> '+names(comparison.common[stage])+'</p>').join('');
+  return '<details class="outfit-options"><summary>Outfit-Optionen ('+options.length+')</summary><div class="outfit-common"><h4>In allen Optionen gleich</h4>'+(common||'<p>Keine gemeinsamen Teile.</p>')+'</div>'+options.map((option,index)=>{
+    const active=state.plan.mode==='recommended'&&option.key===current,diff=comparison.options[index];
+    const changes=['start','pack','end'].map(stage=>{const rows=diff.stages[stage];if(!rows.length)return '';if(stage==='end'&&JSON.stringify(rows)===JSON.stringify(diff.stages.start))return '';return '<div class="outfit-changes"><strong>'+labels[stage]+'</strong>'+rows.map(row=>'<p class="outfit-swap">'+(index===0?row.to.map(esc).join(' + '):row.from.length&&row.to.length?'<span>'+row.from.map(esc).join(' + ')+'</span><span aria-label="ersetzen durch"> → </span><span>'+row.to.map(esc).join(' + ')+'</span>':row.to.length?'Zusätzlich: '+row.to.map(esc).join(' + '):'Entfällt: '+row.from.map(esc).join(' + '))+'</p>').join('')+'</div>';}).join('');
+    return '<div class="outfit-option"><h4>'+(index===0?'Empfehlung':'Alternative '+index)+'</h4>'+changes+(option.learningTrial?'<p class="muted">Lernversuch · bisher wenig erprobt.</p>':'')+'<button type="button" data-outfit-option="'+esc(option.key)+'" aria-pressed="'+active+'">'+(active?'Ausgewählt':'Diese Kombination wählen')+'</button></div>';
+  }).join('')+'</details>';
 }
 function renderRecommendation(){const r=G.recommend(state),isManual=state.plan.mode==='manual',manual=isManual?G.manualAssessment(state):null,selected=state.plan.selectedIds,choices=G.sortItems(state.items.filter(i=>G.usable(i)||selected.includes(i.id))),actual=isManual?manual.items.map(item=>({item,group:'start',reason:G.types[item.type]})):r.rows,assessment=isManual?manual.assessment:r.assessment,endAssessment=isManual?manual.endAssessment:r.endAssessment,warnings=isManual?manual.warnings:r.warnings,unique=[...new Set(warnings.map(w=>w.replace(/^(Tourstart|Tourende|Später): /,'')))];
 const open=[];for(const zone of ['torso','legs']){const a=endAssessment[zone],name=zone==='torso'?'Oberkörper':'Beine';if(a.gaps.foundation||a.gaps.outer)open.push(!isManual&&r.modelVersion===GravelTourRules.version&&a.gaps.foundation?(zone==='legs'?'Beine: keine verfügbare Außenhose oder gepolsterte Radhose':'Oberkörper: kein verfügbares Trikot oder keine passende Thermojacke'):name+': geeignete Grund- oder Außenschicht fehlt');if(a.gaps.moisture>0)open.push(name+': wasserabweisender Schutz bei Nebel fehlt');if(a.gaps.rain>0)open.push(name+': Nässeschutz eingeschränkt');if(a.gaps.wind>.15)open.push(name+': Windschutz eingeschränkt');if(a.gaps.warmth>.8)open.push(name+': zusätzliche Wärme nötig');if(a.gaps.armInsulation)open.push('Arme: ausreichende Wärmeisolierung der Ersatzkombination nicht bestätigt');}
