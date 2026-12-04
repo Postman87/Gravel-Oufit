@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='gravel-outfit-0.25.0-final-review',BASE=new URL('./',self.location.href).pathname;
-const FILES=['./','./index.html','./style.css?v=0.25.0','./core.js?v=0.25.0','./season-learning.js?v=0.25.0','./tour-rules.js?v=0.25.0','./personal.js?v=0.25.0','./history-weather.js?v=0.25.0','./history-ui.js?v=0.25.0','./weather.js?v=0.25.0','./route.js?v=0.25.0','./planning.js?v=0.25.0','./excel-rules.js?v=0.25.0','./data/excel-source.json','./data/wardrobe-update.json','./app.js?v=0.25.0','./ui-planning.js?v=0.25.0','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const CACHE='gravel-outfit-0.25.1-final-review',BASE=new URL('./',self.location.href).pathname;
+const FILES=['./','./index.html','./style.css?v=0.25.1','./core.js?v=0.25.1','./season-learning.js?v=0.25.1','./tour-rules.js?v=0.25.1','./personal.js?v=0.25.1','./history-weather.js?v=0.25.1','./history-ui.js?v=0.25.1','./weather.js?v=0.25.1','./route.js?v=0.25.1','./planning.js?v=0.25.1','./excel-rules.js?v=0.25.1','./data/excel-source.json','./data/wardrobe-update.json','./app.js?v=0.25.1','./ui-planning.js?v=0.25.1','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE_UPDATE')e.waitUntil(self.skipWaiting());});

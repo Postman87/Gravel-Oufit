@@ -58,3 +58,5 @@ header{background:#111719;color:#edf4f7}header h1 span{color:#82adbb}input[type=
 .outfit-option button[aria-pressed="true"]{background:#82adbb;color:#111719}
 
 .outfit-common{padding:12px;border-radius:12px;background:#82adbb18}.outfit-common h4{margin:0 0 8px}.outfit-common p,.outfit-swap{overflow-wrap:anywhere;line-height:1.55}.outfit-changes{margin:12px 0}.outfit-swap{margin:6px 0}
+
+.outfit-mode{margin:12px 0;padding:12px;border:1px solid #82adbb;border-radius:12px}.outfit-mode p{font-size:14px}.outfit-mode button[aria-pressed="true"]{background:#82adbb;color:#111719}
