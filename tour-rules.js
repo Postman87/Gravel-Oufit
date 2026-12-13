@@ -448,6 +448,15 @@
     const torso=items.filter(i=>G.profiles[i.type][0]==='torso'&&i.type!=='arms');
     return {torso:torso.length,arms:torso.filter(i=>['long','short'].includes(i.length)).length+items.filter(i=>i.type==='arms').length,legs:items.filter(i=>G.profiles[i.type][0]==='legs').length};
   }
+  function everydayVisibilityVest(i){return i.type==='vest'&&i.visibilityPriority===true&&(i.wardrobeUpdateKey==='wardrobe-2026-12-7'||/everyday/i.test([i.name,i.model].join(' ')));}
+  function resetLayersAllowed(items,p,G){
+    const layers=resetLayers(items,G);
+    if(Object.values(layers).every(n=>n<=3))return true;
+    if(!(p.rain||p.snow)||!p.visible||layers.torso!==4||layers.arms>3||layers.legs>3)return false;
+    const vests=items.filter(everydayVisibilityVest),shells=items.filter(i=>i.type==='lupra'&&i.rain);
+    if(vests.length!==1||shells.length!==1)return false;
+    return Object.values(resetLayers(items.filter(i=>i.id!==vests[0].id),G)).every(n=>n<=3);
+  }
   function resetAssessment(state,p,items,G){
     const layers=resetLayers(items,G),warnings=[],result={};
     for(const zone of ['torso','legs']){
@@ -458,9 +467,9 @@
       if(foundation)warnings.push(zone==='torso'?'Grundbekleidung am Oberkörper fehlt.':'Gepolsterte Bib fehlt; Unterziehhose und Zip-off sind nicht Teil dieses Regelwerks.');
       if(rain)warnings.push(zone==='torso'?'Wasserdichte äußere Regenjacke fehlt.':'Wasserdichte äußere Regenhose fehlt.');
     }
-    if(Object.values(layers).some(n=>n>3))warnings.push('Höchstens drei Schichten je Körperzone zulässig. Auswahl reduzieren.');
-    if(p.visible){const torso=G.sortItems(items.filter(i=>G.profiles[i.type][0]==='torso'&&i.type!=='arms'));if(!torso.at(-1)?.visibilityPriority)warnings.push('Sichtbarkeit: keine als gut sichtbar markierte äußerste Oberkörperschicht. Keine vierte Schicht ergänzen.');}
-    return {assessment:result,layers,warnings,wearable:!result.torso.gaps.foundation&&!result.legs.gaps.foundation&&Object.values(layers).every(n=>n<=3)};
+    if(!resetLayersAllowed(items,p,G))warnings.push('Höchstens drei Schichten je Körperzone; nur die sichtbare Everyday Weste über der Lupra darf bei Niederschlag und Sichtbedarf die vierte Lage sein.');
+    if(p.visible){const torso=G.sortItems(items.filter(i=>G.profiles[i.type][0]==='torso'&&i.type!=='arms'));if(!torso.at(-1)?.visibilityPriority)warnings.push('Sichtbarkeit: keine als gut sichtbar markierte äußerste Oberkörperschicht. Vierte Lage nur als Everyday Weste über Lupra bei Niederschlag und Sichtbedarf.');}
+    return {assessment:result,layers,warnings,wearable:!result.torso.gaps.foundation&&!result.legs.gaps.foundation&&resetLayersAllowed(items,p,G)};
   }
   function resetRecommend(state,G){
     const weather=phaseWeather(state),L=learning(),pool=G.expandItems(state.items.filter(G.usable));
@@ -474,7 +483,7 @@
     function dress(p){
       const t=target(p),worn=[],reasons=new Map(),warnings=t.conditionalNote?[t.conditionalNote]:[],missing=[];
       const selected=new Set();
-      const add=(i,why)=>{if(!i||selected.has(i.id))return;const candidate=[...worn,i];if(Object.values(resetLayers(candidate,G)).some(n=>n>3)){warnings.push('Schichtgrenze: '+why+' konnte nicht zusätzlich eingeplant werden.');return;}selected.add(i.id);worn.push({...i});reasons.set(i.id,why);};
+      const add=(i,why)=>{if(!i||selected.has(i.id))return;const candidate=[...worn,i];if(!resetLayersAllowed(candidate,p,G)){warnings.push('Schichtgrenze: '+why+' konnte nicht zusätzlich eingeplant werden.');return;}selected.add(i.id);worn.push({...i});reasons.set(i.id,why);};
       const choose=(d,slot)=>{
         let i=best(pool.filter(i=>matches(i,d)&&!selected.has(i.id)),p);
         if(!i){
@@ -495,14 +504,14 @@
         }
       }
       // A visible layer may be added only if it fits the three-layer limit.
-      if(p.visible){const top=G.sortItems(worn.filter(i=>G.profiles[i.type][0]==='torso'&&i.type!=='arms')).at(-1);if(!top?.visibilityPriority){const v=best(pool.filter(i=>i.type==='vest'&&i.visibilityPriority&&!selected.has(i.id)),p);if(v&&resetLayers(worn,G).torso<3){add({...v,outerForVisibility:true},'Äußerste Sichtweste');}else warnings.push('Sichtbedarf und Schichtgrenze: keine zusätzliche vierte Lage; passende sichtbare Schutzkombination fehlt.');}}
+      if(p.visible){const top=G.sortItems(worn.filter(i=>G.profiles[i.type][0]==='torso'&&i.type!=='arms')).at(-1);if(!top?.visibilityPriority){const v=best(pool.filter(i=>i.type==='vest'&&i.visibilityPriority&&!selected.has(i.id)&&resetLayersAllowed([...worn,{...i,outerForVisibility:true}],p,G)),p);if(v&&resetLayersAllowed([...worn,{...v,outerForVisibility:true}],p,G)){add({...v,outerForVisibility:true},'Äußerste Sichtweste');}else warnings.push('Sichtbedarf: keine verfügbare sichtbare Außenschicht innerhalb der Schichtenregel. Vierte Lage nur als Everyday Weste über Lupra bei Niederschlag.');}}
       const sorted=G.sortItems(worn),a=resetAssessment(state,p,sorted,G);
       if(missing.includes('base')||missing.includes('mid')||missing.includes('outer'))a.assessment.torso.gaps.warmth=p.t<=10?1:0;
       if(missing.includes('outer')&&!p.rain)a.assessment.torso.gaps.wind=1;
       if(t.legs.some(d=>d.type==='thermolegs')&&!sorted.some(i=>i.type==='thermolegs')){a.assessment.legs.gaps.warmth=1;warnings.push('Thermo-Bib nicht verfügbar: Beinisolierung eingeschränkt.');}
       if(!p.rain&&p.t<=10&&!sorted.some(i=>i.type==='luprapants'&&i.wind))warnings.push(p.t<=4?'Lupra-Hose für den vorgesehenen Beinwindschutz nicht verfügbar oder Windschutz nicht hinterlegt.':'Vollständiger Windschutz an den Beinen nicht bestätigt; außerhalb des kalten Matrixbereichs wird keine trockene Regenhose ergänzt.');
       if(p.rain&&t.feet.length&&!sorted.some(i=>i.type==='covers'&&i.rain))warnings.push('Wasserdichter Fußschutz nicht bestätigt; vorhandene Thermoüberschuhe ersetzen keine Regenabdichtung.');
-      if(p.t<=0)warnings.push('Frost: ausreichende Gesamtisolation muss erprobt werden; keine vierte Lage ergänzen.');
+      if(p.t<=0)warnings.push('Frost: ausreichende Gesamtisolation muss erprobt werden; eine vierte Lage ist ausschließlich für die Sichtwesten-Ausnahme zulässig.');
       if(p.snow)warnings.push('Schnee: eigene Schutzregel im neuen Regelwerk noch nicht festgelegt. Bei Regenanteil gilt der Nässeschutz.');
       for(const i of sorted)if(distance(i,p)>0)warnings.push(i.name+' außerhalb deines persönlichen oder gelernten Bereichs; funktionale Tabellenzuordnung bleibt Grundlage.');
       return {...a,items:sorted,reasons,warnings:[...warnings,...a.warnings]};
@@ -511,10 +520,10 @@
     const later=new Map();for(const phase of stages.slice(1))for(const i of phase.items)if(!startIds.has(i.id))later.set(i.id,i);
     const components=new Map(),changes=[];for(const phase of stages.slice(1))for(const i of start.items){const next=phase.items.find(j=>j.id===i.id);if(next&&next.length!==i.length&&i.variants?.length>1){changes.push({id:i.id,name:i.name,from:i.length,to:next.length});if(i.length==='short'&&next.length==='long'){const c=G.zipoffComponent(i);if(c)components.set(c.parentId+'/'+c.kind,c);}}}
     const rows=[...start.items.map(item=>({item,type:item.type,group:'start',reason:start.reasons.get(item.id)})),...G.sortItems([...later.values()]).map(item=>({item,type:item.type,group:'pack',reason:'Für spätere Fahrphase'}))];
-    return {modelVersion:version,ruleSet:'reset-bibs-1',matrixVersion:resetMatrix.version,practiceTips:stages.map(p=>({phase:p.name,temperature:p.weather.t,band:resetMatrix.bands[band(p.weather.t)],condition:resetMatrix.conditions[target(p.weather).mode],text:target(p.weather).tip+(target(p.weather).sourceRow===19?' Hinweis zur überarbeiteten Matrix: Der Praxistipp nennt noch die kurze Bib. Maßgeblich ist die Beine-Spalte: Thermo-Bib + Lupra-Hose.':'')})),rows,endItems:end.items,phaseWeather:weather,phaseOutfits:stages.map(p=>({name:p.name,weather:p.weather,items:p.items,assessment:p.assessment})),wearable:start.wearable,endWearable:end.wearable,assessment:start.assessment,endAssessment:end.assessment,variantChanges:[...new Map(changes.map(c=>[c.id+'/'+c.from+'/'+c.to,c])).values()],packComponents:[...components.values()],remove:start.items.filter(i=>!end.items.some(j=>j.id===i.id)).map(item=>({item,group:'start'})),baselayerPlan:{minimum:cold.t,personal:false,target:shared?.type==='winterbase'?'thermalLong':shared?'short':'sleeveless'},sourceStatus:{start:[],end:[]},targets:[],endTargets:[{label:'Regelstand',value:'Matrix v4 · Bibs · maximal drei Schichten'},{label:'Schutzlage',value:end.weather.rain?'Regenjacke nach Temperatur und Regenstärke der Matrix':'Windschutz nach Matrix; bis einschließlich 4 °C Thermo-Bib plus Lupra-Hose'}],replacements:{start:null,end:null},continuous:false,felt:start.weather.t,endFelt:end.weather.t,warnings:[...new Set(stages.flatMap(p=>p.warnings.map(w=>({start:'Tourstart',outboundLater:'Später auf dem Hinweg',end:'Tourende'})[p.name]+': '+w)))],learning:{zones:{start:{},end:{}}}};
+    return {modelVersion:version,ruleSet:'reset-bibs-1',matrixVersion:resetMatrix.version,visibilityLayerRule:'rain-everyday-1',practiceTips:stages.map(p=>({phase:p.name,temperature:p.weather.t,band:resetMatrix.bands[band(p.weather.t)],condition:resetMatrix.conditions[target(p.weather).mode],text:target(p.weather).tip+(target(p.weather).sourceRow===19?' Hinweis zur überarbeiteten Matrix: Der Praxistipp nennt noch die kurze Bib. Maßgeblich ist die Beine-Spalte: Thermo-Bib + Lupra-Hose.':'')})),rows,endItems:end.items,phaseWeather:weather,phaseOutfits:stages.map(p=>({name:p.name,weather:p.weather,items:p.items,assessment:p.assessment})),wearable:start.wearable,endWearable:end.wearable,assessment:start.assessment,endAssessment:end.assessment,variantChanges:[...new Map(changes.map(c=>[c.id+'/'+c.from+'/'+c.to,c])).values()],packComponents:[...components.values()],remove:start.items.filter(i=>!end.items.some(j=>j.id===i.id)).map(item=>({item,group:'start'})),baselayerPlan:{minimum:cold.t,personal:false,target:shared?.type==='winterbase'?'thermalLong':shared?'short':'sleeveless'},sourceStatus:{start:[],end:[]},targets:[],endTargets:[{label:'Regelstand',value:'Matrix v4 · drei Schichten; bei Niederschlag Sichtweste über Lupra als vierte Lage möglich'},{label:'Schutzlage',value:end.weather.rain?'Regenjacke nach Temperatur und Regenstärke der Matrix':'Windschutz nach Matrix; bis einschließlich 4 °C Thermo-Bib plus Lupra-Hose'}],replacements:{start:null,end:null},continuous:false,felt:start.weather.t,endFelt:end.weather.t,warnings:[...new Set(stages.flatMap(p=>p.warnings.map(w=>({start:'Tourstart',outboundLater:'Später auf dem Hinweg',end:'Tourende'})[p.name]+': '+w)))],learning:{zones:{start:{},end:{}}}};
   }
 
-  const api={resetTarget,resetLayers,resetAssessment,resetMatrix,version,precipitation,phaseWeather,recommend};
+  const api={resetLayersAllowed,everydayVisibilityVest,resetTarget,resetLayers,resetAssessment,resetMatrix,version,precipitation,phaseWeather,recommend};
   root.GravelTourRules=api;
   if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
